@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 1. FAVICON -->
+    <link rel="icon" href="img/favicon.png" type="image/png">
+
+    <!-- 2. SEO & METADATOS -->
+    <title>La Elástica | Tienda de Camisetas de Fútbol Oficiales y Retro</title>
+    <meta name="description" content="La Elástica: Tu tienda online de camisetas de fútbol. Equipaciones de La Liga, Premier League y Mundial 2026. Calidad profesional al mejor precio.">
+    <meta name="keywords" content="camisetas futbol, la liga, premier league, equipaciones baratas, tienda futbol, camisetas retro">
+    <meta name="author" content="La Elástica Team">
+    <meta name="robots" content="index, follow">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:title" content="La Elástica | Viste tus colores">
+    <meta property="og:description" content="Descubre la mayor colección de camisetas de fútbol. Envíos 24h.">
+    <meta property="og:image" content="img/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- SCHEMA.ORG -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "La Elástica",
+      "image": "img/logo.png",
+      "description": "Tienda especializada en venta de camisetas de fútbol deportivas.",
+      "telephone": "+34 900 000 000",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle del Fútbol 10",
+        "addressLocality": "Madrid",
+        "postalCode": "28001",
+        "addressCountry": "ES"
+      },
+      "priceRange": "$$"
+    }
+    </script>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --color-texto: #000000;
+            --color-gris-claro: #f2f2f2;
+            --font-principal: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --azul-boton: #2563eb;
+            --verde-precio: #72b01d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: var(--font-principal);
+            background-color: #fff;
+            color: var(--color-texto);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header { background-color: white; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #eee; padding: 15px 0; }
+        nav { max-width: 1600px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo-area { display: flex; align-items: center; gap: 15px; text-decoration: none; color: black; font-weight: bold; }
+        .logo-img { height: 50px; width: auto; display: block; }
+        .logo-text-fallback { display: none; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; }
+
+        .menu-links { display: flex; list-style: none; gap: 40px; }
+        .menu-links a { text-decoration: none; color: black; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: opacity 0.3s; }
+        .menu-links a:hover { opacity: 0.6; }
+        
+        .header-icons { display: flex; gap: 25px; align-items: center; }
+        .icon-btn { cursor: pointer; font-size: 1.1rem; transition: opacity 0.2s; }
+        .icon-btn:hover { opacity: 0.6; }
+        .cart-icon-container { position: relative; cursor: pointer; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background-color: black; color: white; font-size: 0.7rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('img/hero.jpg'), url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover; background-position: center 30%; height: 85vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 60px; color: white;
+        }
+        .hero h1 { font-size: 5rem; text-transform: uppercase; line-height: 0.9; margin-bottom: 20px; font-weight: 900; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); margin-top: 0; }
+        .hero p { font-size: 1.2rem; font-weight: 500; margin-bottom: 30px; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+        .btn-hero { background-color: white; color: black; padding: 15px 40px; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; display: inline-block; transition: 0.3s; }
+        .btn-hero:hover { background-color: black; color: white; }
+
+        /* SLIDERS */
+        .seccion-slider { max-width: 1600px; margin: 60px auto; padding: 0 40px; position: relative; }
+        .header-seccion { margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; }
+        .titulo-seccion { font-size: 2rem; text-transform: uppercase; font-weight: 800; letter-spacing: -1px; margin: 0; }
+        .slider-container { position: relative; display: flex; overflow-x: auto; scroll-behavior: smooth; gap: 15px; padding-bottom: 20px; scrollbar-width: none; }
+        .slider-container::-webkit-scrollbar { display: none; }
+        .nav-btn { position: absolute; top: 55%; transform: translateY(-50%); background: white; border: 1px solid #eee; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .nav-btn:hover { transform: translateY(-50%) scale(1.1); }
+        .prev-btn { left: 10px; } .next-btn { right: 10px; }
+
+        /* TARJETAS PRODUCTO */
+        .producto { flex: 0 0 300px; cursor: pointer; }
+        .img-container { width: 100%; height: 400px; background-color: var(--color-gris-claro); margin-bottom: 15px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .producto:hover .img-container img { transform: scale(1.05); }
+        .info-prod { display: flex; justify-content: space-between; align-items: flex-start; font-size: 0.85rem; }
+        .nombre-prod { font-weight: 400; color: #333; text-transform: uppercase; max-width: 80%; }
+        .precio-prod { font-weight: 700; }
+        .badge { position: absolute; top: 10px; left: 10px; background: black; color: white; font-size: 0.7rem; padding: 4px 8px; text-transform: uppercase; font-weight: bold; z-index: 2; }
+
+        /* BANNER MUNDIAL */
+        .banner-mundial {
+            width: 100%; height: 400px;
+            background: linear-gradient(90deg, #1a1a1a 0%, #333 100%);
+            background-image: url('img/mundial.jpg'), url('https://images.unsplash.com/photo-1522778119026-d647f0565c6a?auto=format&fit=crop&w=1600&q=80'); 
+            background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; margin-bottom: 40px; border-radius: 4px; position: relative; cursor: pointer; transition: transform 0.3s;
+        }
+        .banner-mundial:hover { transform: scale(1.01); }
+        .banner-mundial::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); transition: background 0.3s; }
+        .banner-mundial:hover::after { background: rgba(0,0,0,0.5); }
+        .banner-content { position: relative; z-index: 1; text-align: center; color: white; }
+        .banner-content h2 { font-size: 4rem; text-transform: uppercase; font-weight: 900; letter-spacing: 2px; margin: 0 0 20px 0; }
+
+        /* VISTA GRID MUNDIAL */
+        .category-header { padding: 60px 40px; text-align: center; border-bottom: 1px solid #eee; }
+        .category-title { font-size: 3rem; text-transform: uppercase; font-weight: 900; }
+        .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 40px; max-width: 1400px; margin: 0 auto; }
+        .category-grid .producto { flex: none; width: 100%; }
+        .category-grid .img-container { background-color: white; height: auto; aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+        .category-grid .img-container img { width: 90%; height: auto; object-fit: contain; }
+        .category-grid .info-prod { flex-direction: column; align-items: center; text-align: center; gap: 5px; }
+        .category-grid .nombre-prod { font-size: 0.9rem; font-weight: 600; color: #333; }
+        .category-grid .precio-prod { color: var(--verde-precio); font-size: 1rem; }
+
+        /* MODALES */
+        .overlay-screen, .login-overlay, .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; }
+        .login-overlay, .modal-overlay { background: rgba(0,0,0,0.6); z-index: 4000; justify-content: center; align-items: center; }
+        .close-btn { position: absolute; top: 20px; right: 40px; font-size: 2rem; cursor: pointer; background: none; border: none; z-index: 2001; }
+        .login-box, .modal-box { background: white; padding: 40px; width: 100%; max-width: 400px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; border-radius: 4px; }
+        .modal-box { max-width: 800px; text-align: left; max-height: 80vh; overflow-y: auto; }
+        .login-box h2, .modal-box h2 { margin-top: 0; margin-bottom: 25px; font-size: 1.8rem; font-weight: 800; text-transform: uppercase; }
+        .login-field { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #ddd; font-size: 1rem; background-color: #f9f9f9; }
+        .btn-login { width: 100%; background: black; color: white; padding: 15px; border: none; font-weight: bold; text-transform: uppercase; cursor: pointer; margin-top: 10px; font-size: 1rem; }
+        .login-footer { margin-top: 20px; font-size: 0.9rem; color: #666; }
+        .login-footer a { color: black; text-decoration: underline; font-weight: bold; }
+
+        /* CARRITO SIDEBAR */
+        .cart-sidebar { position: fixed; top: 0; right: -400px; width: 400px; height: 100%; background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 3000; transition: right 0.3s ease; display: flex; flex-direction: column; }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: black; color: white; }
+        .cart-header h3 { margin: 0; font-style: italic; text-transform: uppercase; font-weight: 900; letter-spacing: 1px; }
+        .close-cart { cursor: pointer; font-size: 1.2rem; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-item { display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee; position: relative; }
+        .cart-item-img { width: 80px; height: 100px; object-fit: cover; background: #f5f5f5; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; }
+        .cart-item-size { font-size: 0.8rem; color: #666; margin-bottom: 5px; }
+        .cart-item-price { color: var(--verde-precio); font-weight: bold; }
+        .cart-remove-btn { position: absolute; right: 0; top: 0; cursor: pointer; color: #999; font-size: 1.2rem; font-weight: bold; transition: color 0.3s; }
+        .cart-remove-btn:hover { color: red; }
+        .cart-footer { padding: 20px; border-top: 1px solid #eee; background: #f9f9f9; }
+        .cart-subtotal { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 20px; font-size: 1.2rem; }
+        .btn-checkout { width: 100%; background: var(--azul-boton); color: white; padding: 15px; border: none; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+        /* PRODUCTO INDIVIDUAL */
+        .product-page-container { max-width: 1400px; margin: 0 auto; padding: 80px 40px 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; position: relative; }
+        .detail-image { width: 100%; height: 80vh; object-fit: cover; background-color: #f5f5f5; }
+        .detail-info { padding-top: 20px; }
+        .breadcrumbs { font-size: 0.8rem; color: #666; margin-bottom: 20px; text-transform: uppercase; }
+        .detail-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; line-height: 1.1; }
+        .detail-price { font-size: 2rem; color: var(--verde-precio); font-weight: bold; margin-bottom: 30px; }
+        .selector-label { display: block; font-weight: bold; margin-bottom: 10px; font-size: 0.9rem; }
+        .size-select { width: 100%; padding: 15px; border: 1px solid #ddd; margin-bottom: 30px; font-size: 1rem; background: white; }
+        .actions-row { display: flex; gap: 15px; margin-bottom: 20px; }
+        .qty-input { width: 60px; text-align: center; border: 1px solid #ddd; padding: 15px; }
+        .btn-add { flex: 1; background-color: #ccc; color: white; border: none; font-weight: bold; text-transform: uppercase; cursor: not-allowed; transition: 0.3s; }
+        .btn-add.active { background-color: var(--azul-boton); cursor: pointer; }
+        .btn-buy { flex: 1; background-color: black; color: white; border: none; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+        /* CONTACTO */
+        .contacto-simple { background-color: #f9f9f9; padding: 80px 40px; margin-top: 100px; text-align: center; }
+        .form-newsletter input { padding: 15px; border: 1px solid #ccc; width: 300px; margin-right: -5px; }
+        .form-newsletter button { padding: 15px 30px; background: black; color: white; border: none; text-transform: uppercase; font-weight: bold; cursor: pointer; }
+        
+        /* FOOTER */
+        footer { padding: 50px 40px; border-top: 1px solid #eee; font-size: 0.8rem; color: #666; display: flex; justify-content: space-between; align-items: center; }
+        .footer-links a { color: #666; text-decoration: none; margin-left: 15px; }
+        .footer-links a:hover { color: black; text-decoration: underline; }
+
+        /* COOKIE BANNER */
+        .cookie-banner { position: fixed; bottom: 0; left: 0; width: 100%; background-color: rgba(0, 0, 0, 0.9); color: white; padding: 20px; display: none; justify-content: center; align-items: center; gap: 20px; z-index: 5000; }
+        .btn-cookie { background: white; color: black; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+
+        @media (max-width: 1024px) { .category-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .menu-links { display: none; }
+            .product-page-container { grid-template-columns: 1fr; }
+            .detail-image { height: 400px; }
+            .banner-mundial h2 { font-size: 2.5rem; }
+            .category-grid { grid-template-columns: 1fr; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            footer { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="#" class="logo-area">
+                <!-- ARREGLADO: Solo una clase, sin duplicados -->
+                <img src="img/logo.png" alt="La Elástica" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <span class="logo-titulo logo-text-fallback">LA ELÁSTICA</span>
+            </a>
+            <ul class="menu-links">
+                <li><a href="#laliga">La Liga</a></li>
+                <li><a href="#premier">Premier</a></li>
+                <li><a href="#" onclick="abrirVistaMundial()">Mundial 2026</a></li> 
+                <li><a href="#contacto">Newsletter</a></li>
+            </ul>
+            
+            <div class="header-icons">
+                <div class="icon-btn" onclick="toggleModal('login-modal')"><i class="fas fa-user"></i></div>
+                <i class="fas fa-search icon-btn"></i>
+                <div class="cart-icon-container icon-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="login-overlay">
+        <div class="login-box">
+            <span class="close-btn" onclick="toggleModal('login-modal')" style="position:absolute; top:15px; right:20px; font-size:1.5rem; cursor:pointer;">&times;</span>
+            <h2>INICIAR SESIÓN</h2>
+            <form onsubmit="event.preventDefault(); alert('Bienvenido a La Elástica'); toggleModal('login-modal');">
+                <input type="email" placeholder="Correo electrónico" class="login-field" required>
+                <input type="password" placeholder="Contraseña" class="login-field" required>
+                <button type="submit" class="btn-login">ENTRAR</button>
+            </form>
+            <div class="login-footer">¿No tienes cuenta? <a href="#">Regístrate</a></div>
+        </div>
+    </div>
+
+    <!-- SOBRE NOSOTROS MODAL -->
+    <div id="about-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="toggleModal('about-modal')" style="position:relative; float:right; top:-10px; right:0;">&times;</span>
+            <h2>Sobre Nosotros</h2>
+            <p><strong>La Elástica</strong> nace de la pasión por el fútbol y la moda. Somos una tienda especializada en equipaciones deportivas de alta calidad.</p>
+            <p>Nuestra misión es hacer accesible la pasión del fútbol a todos los aficionados, garantizando siempre la mejor calidad textil y un servicio de atención al cliente premium.</p>
+        </div>
+    </div>
+
+    <!-- POLÍTICA PRIVACIDAD MODAL -->
+    <div id="legal-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="toggleModal('legal-modal')" style="position:relative; float:right; top:-10px; right:0;">&times;</span>
+            <h2>Política de Privacidad y RGPD</h2>
+            <p><strong>Responsable del tratamiento:</strong> La Elástica S.L.</p>
+            <p><strong>Finalidad:</strong> Gestionar su compra y enviarle comunicaciones comerciales si lo ha consentido.</p>
+            <p>En La Elástica nos tomamos muy en serio la protección de sus datos personales y cumplimos estrictamente con el Reglamento General de Protección de Datos (RGPD).</p>
+        </div>
+    </div>
+
+    <!-- CARRITO SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>CARRITO DE COMPRAS</h3>
+            <span class="close-cart" onclick="toggleCart()">&times; Close</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p style="text-align:center; color:#999; margin-top:50px;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal"><span>Subtotal:</span><span id="cart-total">0.00 €</span></div>
+            <button class="btn-checkout">FINALIZAR COMPRA</button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <!-- ARREGLADO: Solo hay un h1 en la página -->
+            <h1 class="hero-title">La teva<br>segona pell</h1>
+            <p>Viste tus colores con orgullo. Calidad profesional.</p>
+            <a href="#laliga" class="btn-hero">Veure Col·lecció</a>
+        </div>
+    </section>
+
+    <!-- SLIDER LA LIGA -->
+    <section id="laliga" class="seccion-slider">
+        <div class="header-seccion"><h2 class="titulo-seccion">La Liga</h2></div>
+        <button class="nav-btn prev-btn" onclick="moverSlider('slider-liga', -1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn next-btn" onclick="moverSlider('slider-liga', 1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-container" id="slider-liga"></div>
+    </section>
+
+    <!-- SLIDER PREMIER -->
+    <section id="premier" class="seccion-slider">
+        <div class="header-seccion"><h2 class="titulo-seccion">Premier League</h2></div>
+        <button class="nav-btn prev-btn" onclick="moverSlider('slider-premier', -1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn next-btn" onclick="moverSlider('slider-premier', 1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-container" id="slider-premier"></div>
+    </section>
+
+    <!-- BANNER MUNDIAL -->
+    <section id="mundial" class="seccion-slider" style="margin-top: 100px;">
+        <div class="banner-mundial" onclick="abrirVistaMundial()">
+            <div class="banner-content">
+                <h2>Copa Mundial 2026™</h2>
+                <p style="letter-spacing: 2px; text-transform: uppercase;">Equipos Oficiales</p>
+                <button class="btn-hero" style="margin-top: 20px; font-size: 1rem; color: black; background: white;">COMPRAR AHORA</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA MUNDIAL (CATEGORÍA) -->
+    <div id="category-overlay" class="overlay-screen">
+        <button class="close-btn" onclick="cerrarVista('category-overlay')" style="color: black; font-size:3rem; top: 30px; right: 50px;">&times;</button>
+        <div class="category-header">
+            <h1 class="category-title">Mundial 2026</h1>
+            <p>Selecciones Nacionales - Temporada 24/25/26</p>
+        </div>
+        <div class="category-grid" id="mundial-grid"></div>
+    </div>
+
+    <!-- PANTALLA DE PRODUCTO -->
+    <div id="product-overlay" class="overlay-screen">
+        <button class="close-btn" onclick="cerrarVista('product-overlay')">&times;</button>
+        <div class="product-page-container">
+            <!-- ARREGLADO: src no vacío, usa placeholder -->
+            <div><img id="detail-img" src="https://placehold.co/600x800/f5f5f5/f5f5f5" alt="Detalle" class="detail-image"></div>
+            <div class="detail-info">
+                <div class="breadcrumbs">Inicio / Temporada 24/25 / <span id="bread-name">Camiseta</span></div>
+                <h2 id="detail-title" class="detail-title">Titulo Producto</h2>
+                <div id="detail-price" class="detail-price">19.99 €</div>
+                <label class="selector-label">Talla:</label>
+                <select id="size-selector" class="size-select" onchange="validarTalla()">
+                    <option value="">Seleccionar opción</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option>
+                </select>
+                <div class="actions-row">
+                    <input type="number" value="1" min="1" class="qty-input">
+                    <button id="btn-add-cart" class="btn-add" onclick="anadirAlCarrito()">AÑADIR AL CARRITO</button>
+                    <button class="btn-buy">COMPRAR AHORA</button>
+                </div>
+                <p id="size-error" style="color:red; display:none; font-size:0.9rem;">⚠ Por favor, selecciona una talla.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto-simple">
+        <h3 style="font-size: 2rem; margin-bottom: 20px; text-transform: uppercase;">Uneix-te al club</h3>
+        <p style="margin-bottom: 30px;">Rep novetats i descomptes exclusius.</p>
+        <form class="form-newsletter">
+            <input type="email" placeholder="El teu email aquí">
+            <button type="submit">Subscriure'm</button>
+        </form>
+        <div style="margin-top: 20px;">
+            <input type="checkbox" id="rgpd" required> 
+            <label for="rgpd" style="font-size: 0.8rem;">He llegit i accepto la <a href="#" onclick="toggleModal('legal-modal')">política de privacitat</a>.</label>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>&copy; 2025 LA ELÁSTICA - Todos los derechos reservados</div>
+        <div class="footer-links">
+            <a href="#" onclick="toggleModal('about-modal')">Sobre Nosotros</a>
+            <a href="#" onclick="toggleModal('legal-modal')">Política de Privacidad</a>
+            <a href="#" onclick="toggleModal('legal-modal')">Aviso Legal</a>
+        </div>
+    </footer>
+
+    <!-- COOKIE BANNER -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p>Utilizamos cookies propias y de terceros para mejorar tu experiencia. Al continuar navegando, aceptas su uso.</p>
+        <button id="accept-cookies" class="btn-cookie">ACEPTAR</button>
+    </div>
+
+    <script>
+        // --- UTILIDADES ---
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = (modal.style.display === 'flex' || modal.style.display === 'block') ? 'none' : 'flex';
+        }
+
+        function cerrarVista(idOverlay) {
+            document.getElementById(idOverlay).style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // --- LOGICA DEL CARRITO ---
+        let carrito = [];
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function validarTalla() {
+            const size = document.getElementById('size-selector').value;
+            const btn = document.getElementById('btn-add-cart');
+            const error = document.getElementById('size-error');
+            if (size) {
+                btn.classList.add('active'); error.style.display = 'none';
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+
+        function anadirAlCarrito() {
+            const size = document.getElementById('size-selector').value;
+            if (!size) { document.getElementById('size-error').style.display = 'block'; return; }
+            
+            const titulo = document.getElementById('detail-title').innerText;
+            const precio = document.getElementById('detail-price').innerText;
+            const imagen = document.getElementById('detail-img').src;
+
+            carrito.push({ titulo, precio, imagen, size });
+            actualizarCarritoUI();
+            cerrarVista('product-overlay');
+            toggleCart();
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCountBadge = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            cartCountBadge.innerText = carrito.length;
+
+            if (carrito.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#999; margin-top:50px;">Tu carrito está vacío</p>';
+                cartTotal.innerText = '0.00 €';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            carrito.forEach((item, index) => {
+                const precioNum = parseFloat(item.precio.replace('€', '').trim());
+                total += precioNum;
+                html += `
+                <div class="cart-item">
+                    <img src="${item.imagen}" class="cart-item-img">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.titulo}</div>
+                        <div class="cart-item-size">Talla: ${item.size}</div>
+                        <div class="cart-item-price">${item.precio}</div>
+                    </div>
+                    <span class="cart-remove-btn" onclick="eliminarDelCarrito(${index})">&times;</span>
+                </div>`;
+            });
+
+            cartItemsContainer.innerHTML = html;
+            cartTotal.innerText = total.toFixed(2) + ' €';
+        }
+
+        // --- COOKIES ---
+        document.addEventListener("DOMContentLoaded", function() {
+            if (!localStorage.getItem("cookiesAccepted")) {
+                setTimeout(() => { document.getElementById("cookie-banner").style.display = "flex"; }, 1000);
+            }
+            document.getElementById("accept-cookies").addEventListener("click", function() {
+                localStorage.setItem("cookiesAccepted", "true");
+                document.getElementById("cookie-banner").style.display = "none";
+            });
+        });
+
+        // --- GENERACIÓN PRODUCTOS ---
+        function moverSlider(idContainer, direccion) {
+            const container = document.getElementById(idContainer);
+            const anchoTarjeta = 315; 
+            container.scrollBy({ left: anchoTarjeta * 2 * direccion, behavior: 'smooth' });
+        }
+
+        function abrirProducto(titulo, precio, imagen) {
+            document.getElementById('size-selector').value = "";
+            validarTalla(); 
+            document.getElementById('detail-title').innerText = titulo;
+            document.getElementById('bread-name').innerText = titulo;
+            document.getElementById('detail-price').innerText = precio;
+            document.getElementById('detail-img').src = imagen;
+            document.getElementById('product-overlay').style.display = 'block';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function abrirVistaMundial() {
+            document.getElementById('category-overlay').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            const container = document.getElementById('mundial-grid');
+            if(container.innerHTML.trim() === "") {
+                let htmlContent = '';
+                equiposMundial.forEach(item => {
+                    const imgHome = `img/${item.file}_home.jpg`;
+                    const fallbackHome = `https://placehold.co/400x550/fff/333?text=${item.name}+Home`;
+                    
+                    htmlContent += crearTarjetaHTML(item.name, 'Home', '19.99€', imgHome, fallbackHome, true);
+                });
+                container.innerHTML = htmlContent;
+            }
+        }
+
+        // --- LISTAS DE EQUIPOS (CORREGIDAS SEGÚN TUS CAPTURAS) ---
+        // Nombre en Web (Completo) | Nombre Archivo (Corto)
+        
+        const equiposLiga = [
+            { name: "FC Barcelona", file: "fc_barcelona" },
+            { name: "Real Madrid", file: "real_madrid" },
+            { name: "Villarreal CF", file: "villarreal_cf" },
+            { name: "Atlético Madrid", file: "atletico_madrid" },
+            { name: "RCD Espanyol", file: "rcd_espanyol" },
+            { name: "Real Betis", file: "real_betis" },
+            // A PARTIR DE AQUI SIMPLIFICADOS
+            { name: "Athletic Club", file: "athletic" },
+            { name: "Getafe CF", file: "getafe" },
+            { name: "Elche CF", file: "elche" },
+            { name: "Celta de Vigo", file: "celta" },
+            { name: "Deportivo Alavés", file: "alaves" },
+            { name: "Rayo Vallecano", file: "rayo" },
+            { name: "Sevilla FC", file: "sevilla" },
+            { name: "RCD Mallorca", file: "mallorca" },
+            { name: "Real Sociedad", file: "realsoc" },
+            { name: "Osasuna", file: "osasuna" },
+            { name: "Valencia CF", file: "valencia" },
+            { name: "Girona FC", file: "girona" },
+            { name: "Real Oviedo", file: "oviedo" },
+            { name: "Levante UD", file: "levante" }
+        ];
+
+        // PREMIER LEAGUE (TODOS CORTOS - LISTA 24/25)
+        const equiposPremier = [
+            { name: "Arsenal", file: "arsenal" },
+            { name: "Man City", file: "city" },
+            { name: "Aston Villa", file: "villa" },
+            { name: "Chelsea", file: "chelsea" },
+            { name: "Crystal Palace", file: "palace" },
+            { name: "Liverpool", file: "liverpool" },
+            { name: "Man Utd", file: "united" },
+            { name: "Everton", file: "everton" },
+            { name: "Brighton", file: "brighton" },
+            { name: "Sunderland", file: "sunderland" },
+            { name: "Tottenham", file: "spurs" },
+            { name: "Newcastle", file: "newcastle" },
+            { name: "Fulham", file: "fulham" },
+            { name: "Bournemouth", file: "bournemouth" },
+            { name: "Brentford", file: "brentford" },
+            { name: "Leeds Utd", file: "leeds" },
+            { name: "Nottm Forest", file: "forest" },
+            { name: "West Ham", file: "westham" },
+            { name: "Burnley", file: "burnley" },
+            { name: "Wolves", file: "wolves" }
+        ];
+
+        // MUNDIAL (SOLO LOCAL - Nombres cortos)
+        const equiposMundial = [
+            { name: "España", file: "espana" },
+            { name: "Argentina", file: "argentina" },
+            { name: "Francia", file: "francia" },
+            { name: "Brasil", file: "brasil" },
+            { name: "Alemania", file: "alemania" },
+            { name: "Inglaterra", file: "inglaterra" },
+            { name: "Portugal", file: "portugal" },
+            { name: "Países Bajos", file: "paises_bajos" },
+            { name: "Italia", file: "italia" },
+            { name: "Bélgica", file: "belgica" },
+            { name: "Croacia", file: "croacia" },
+            { name: "Marruecos", file: "marruecos" },
+            { name: "USA", file: "usa" },
+            { name: "México", file: "mexico" },
+            { name: "Japón", file: "japon" }
+        ];
+
+        function crearTarjetaHTML(nombreEquipo, tipo, precio, rutaLocal, rutaFallback, esGrid = false) {
+            const titulo = `${nombreEquipo} ${tipo}`;
+            const tituloSafe = titulo.replace(/'/g, "\\'"); 
+            const style = esGrid ? 'style="flex:none; width:100%;"' : '';
+            return `
+            <div class="producto" ${style} onclick="abrirProducto('${tituloSafe}', '${precio}', this.querySelector('img').src)">
+                <div class="img-container">
+                    ${tipo === 'Home' ? '<span class="badge">Oficial</span>' : ''}
+                    <img src="${rutaLocal}" 
+                         onerror="this.onerror=null; this.src='${rutaFallback}'" 
+                         alt="${titulo}">
+                </div>
+                <div class="info-prod">
+                    <span class="nombre-prod">${titulo}</span>
+                    <span class="precio-prod">${precio}</span>
+                </div>
+            </div>`;
+        }
+
+        function llenarSlider(idContainer, listaEquipos) {
+            const container = document.getElementById(idContainer);
+            if (!container) return;
+            let htmlContent = '';
+            listaEquipos.forEach(item => {
+                const imgHome = `img/${item.file}_home.jpg`;
+                const imgAway = `img/${item.file}_away.jpg`;
+                const fbHome = `https://placehold.co/400x550/f2f2f2/333?text=${item.name}+Home`;
+                const fbAway = `https://placehold.co/400x550/333/fff?text=${item.name}+Away`;
+
+                htmlContent += crearTarjetaHTML(item.name, 'Home', '19.99€', imgHome, fbHome);
+                htmlContent += crearTarjetaHTML(item.name, 'Away', '19.99€', imgAway, fbAway);
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            llenarSlider('slider-liga', equiposLiga);
+            llenarSlider('slider-premier', equiposPremier);
+        });
+    </script>
+
+</body>
+</html>
